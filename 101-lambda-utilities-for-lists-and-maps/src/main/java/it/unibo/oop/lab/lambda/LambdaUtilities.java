@@ -125,13 +125,19 @@ public final class LambdaUtilities {
      *         by the supplier
      * Deve ritornare una mappa i cui valori non presenti vengono riempiti con il valore fornito
      */
-    public static <K, V> Map<K, V> fill(final Map<K, Optional<V>> map, final Supplier<V> def) {
+    public static <K, V> Map<K, V> fill(final Map<K, Optional<V>> map, final Supplier<V> def) {//Un suppilier e un oggetto che restituisce con una get un altro oggetto di tipo <V >(tipo un plug)
         /*
          * Suggestion: consider Optional.orElse
          *
          * Keep in mind that a map can be iterated through its forEach method
          */
-        return emptyMap();
+        final Map<K,V> m = new HashMap<>();//Nuova mappa 
+        map.forEach((kt, vt)->m.put(kt,vt.orElse(def.get())));//Per ogni k e v di map 
+        // inseriamo in m k e v,
+        // v e' un optional e quindi chiamiamo orElse che in pratica fa:
+        //se dentro c'è un valore inserisce quello se invece v e nulla mette quello tra parentesi
+        //e noi tra parantesi abbiamo(def.get) --> def e un tipo supplier che ci da un valore di default con get
+        return m;
     }
 
     /**
